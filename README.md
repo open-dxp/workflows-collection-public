@@ -334,6 +334,28 @@ jobs:
 
 The package has no lock file. The SBOM lists what a fresh install of the release resolves to.
 
+Composer knows nothing of a library that a package copies into its own files, such as a JavaScript file in
+`public/`. The package lists such libraries as the components of a CycloneDX BOM in `vendored.cdx.json` at its
+root, and the SBOM gets them as well:
+
+```json
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.6",
+    "version": 1,
+    "components": [
+        {
+            "type": "library",
+            "name": "diff",
+            "version": "9.0.0",
+            "purl": "pkg:npm/diff@9.0.0",
+            "licenses": [{"license": {"id": "BSD-3-Clause"}}],
+            "evidence": {"occurrences": [{"location": "public/vendor/jsdiff/diff.min.js"}]}
+        }
+    ]
+}
+```
+
 A package that needs a composer repository besides packagist passes it to all three as
 `composer_repository`, the same way as to the tests. Credentials for it go in `COMPOSER_AUTH`.
 
