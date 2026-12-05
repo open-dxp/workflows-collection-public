@@ -16,10 +16,13 @@ set -uo pipefail
 
 log=$(mktemp)
 issues=$(mktemp)
+status=
 
 fail() {
     {
         echo "### Taint analysis could not run"
+        echo
+        [ -z "$status" ] || echo "Psalm exited with $status."
         echo
         echo '```'
         tail -n 50 "$log"
@@ -67,10 +70,17 @@ XML
 baseline=()
 [ ! -f psalm-taint-baseline.xml ] || baseline=(--use-baseline=psalm-taint-baseline.xml)
 
+# A CPU quota does not change nproc. Psalm would start a worker for every core of the host, and their memory together
+# exceeds the limit of a container, which kills Psalm without any output.
+threads=$(nproc)
+read -r quota period < /sys/fs/cgroup/cpu.max 2> /dev/null || quota=max
+[ "$quota" = max ] || threads=$(( (quota + period - 1) / period ))
+
 # Psalm exits with 2 for any issue. Only valid JSON shows that the run finished.
 rm -f "$SARIF"
-php -d memory_limit=-1 vendor/bin/psalm --config=psalm-taint.xml --no-progress --no-cache --output-format=json --report="$SARIF" \
-    "${baseline[@]}" > "$issues" 2> "$log"
+php -d memory_limit=-1 vendor/bin/psalm --config=psalm-taint.xml --threads="$threads" --no-progress --no-cache \
+    --output-format=json --report="$SARIF" "${baseline[@]}" > "$issues" 2> "$log"
+status=$?
 jq -e 'type == "array"' "$issues" > /dev/null 2>&1 || fail
 jq -e '.runs' "$SARIF" > /dev/null 2>&1 || fail
 
