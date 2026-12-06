@@ -57,11 +57,17 @@ runs:
 
                 echo '{"minimum-stability": "dev", "prefer-stable": true}' > composer.json
 
-                if [ "$(jq -r .name "$package/composer.json")" = 'open-dxp/test-foundation' ]; then
-                    # The foundation under test is the checkout. Offered first, it wins over every release,
-                    # and like a checked out bundle it reports the major version of its newest tag.
+                name=$(jq -r .name "$package/composer.json")
+
+                # The foundation requires the core, so a checkout of either is offered before the foundation is
+                # required. Offered first, it wins over every release, also on a php version that no release
+                # supports yet. Like a checked out bundle it reports the major version of its newest tag.
+                if [ "$name" = 'open-dxp/test-foundation' ] || [ "$name" = 'open-dxp/opendxp' ]; then
                     major=$(git -C "$package" describe --tags --abbrev=0 | sed -E 's/^v?([0-9]+)\..*/\1/')
-                    composer config repositories.foundation "{\"type\": \"path\", \"url\": \"$package\", \"options\": {\"versions\": {\"open-dxp/test-foundation\": \"$major.99.99\"}}}"
+                    composer config repositories.checkout "{\"type\": \"path\", \"url\": \"$package\", \"options\": {\"versions\": {\"$name\": \"$major.99.99\"}}}"
+                fi
+
+                if [ "$name" = 'open-dxp/test-foundation' ]; then
                     foundation='*'
                 else
                     foundation=$(jq -r '."require-dev"."open-dxp/test-foundation" // empty' "$package/composer.json")
