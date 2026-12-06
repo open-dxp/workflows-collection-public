@@ -84,7 +84,7 @@ jobs:
 |------------------------------|------------|-----------------|-----------------|
 | pull request                 | yes        | yes             | yes             |
 | push to a version branch     | no         | no              | yes             |
-| schedule                     | no         | Mondays only    | yes             |
+| schedule                     | Sundays    | Sundays         | yes             |
 | run by hand                  | yes        | yes             | yes             |
 
 A pull request has run the tests on the code before its merge, so a push does not run them again. A
@@ -194,6 +194,10 @@ phpstan-configuration/matrix-config.json   for the analysis
 
 It fails when nothing matches. An empty matrix runs no tests and still reports success, which
 looks like a suite that passed.
+
+A pull request runs the lowest php version with the lowest dependencies, the highest php version
+with the highest dependencies and one experimental run against the development branch of the core.
+Every other run is marked `"weekly": true`. It runs on Sundays and in a run started by hand.
 
 ## Options
 

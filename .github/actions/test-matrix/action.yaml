@@ -13,6 +13,10 @@ inputs:
         description: A version of open-dxp/opendxp that every run uses. Runs that name a version of their own are left out.
         required: false
         default: ''
+    weekly:
+        description: Whether to include the runs marked weekly only.
+        required: false
+        default: 'false'
 
 outputs:
     matrix:
@@ -45,8 +49,10 @@ runs:
                 fi
 
                 matrix=$(jq -c --arg versions "$versions" --arg opendxp '${{ inputs.opendxp_version }}' \
+                    --arg weekly '${{ inputs.weekly }}' \
                     '{matrix: [.configs[] | select(.php_version == $versions) | .matrix[]
-                        | select($opendxp == "" or .opendxp_version == null)]}' \
+                        | select($opendxp == "" or .opendxp_version == null)
+                        | select($weekly == "true" or .weekly != true)]}' \
                     "$configuration")
 
                 # An empty matrix runs nothing and reports success, which reads like a green suite.

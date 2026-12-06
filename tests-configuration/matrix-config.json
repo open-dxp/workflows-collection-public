@@ -34,7 +34,8 @@
                     "database": "mysql:8.4.4",
                     "server_version": "8.4.4",
                     "dependencies": "lowest",
-                    "experimental": false
+                    "experimental": false,
+                    "weekly": true
                 },
                 {
                     "php-version": "8.4",
@@ -49,7 +50,8 @@
                     "server_version": "10.7.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": true,
-                    "opendxp_version": "1.x-dev as 1.99.9"
+                    "opendxp_version": "1.x-dev as 1.99.9",
+                    "weekly": true
                 },
                 {
                     "php-version": "8.4",
@@ -77,7 +79,8 @@
                     "server_version": "10.7.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": true,
-                    "opendxp_version": "1.x-dev as 1.99.9"
+                    "opendxp_version": "1.x-dev as 1.99.9",
+                    "weekly": true
                 },
                 {
                     "php-version": "8.4",
@@ -104,14 +107,16 @@
                     "database": "mariadb:10.7",
                     "server_version": "10.7.0-MariaDB",
                     "dependencies": "highest",
-                    "experimental": false
+                    "experimental": false,
+                    "weekly": true
                 },
                 {
                     "php-version": "8.4",
                     "database": "mysql:8.4.4",
                     "server_version": "8.4.4",
                     "dependencies": "highest",
-                    "experimental": false
+                    "experimental": false,
+                    "weekly": true
                 },
                 {
                     "php-version": "8.5",
@@ -126,10 +131,63 @@
                     "server_version": "10.7.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": true,
-                    "opendxp_version": "1.x-dev as 1.99.9"
+                    "opendxp_version": "1.x-dev as 1.99.9",
+                    "weekly": true
                 },
                 {
                     "php-version": "8.5",
+                    "database": "mysql:8.4.4",
+                    "server_version": "8.4.4",
+                    "dependencies": "highest",
+                    "experimental": true,
+                    "opendxp_version": "1.x-dev as 1.99.9"
+                }
+            ]
+        },
+        {
+            "php_version": "8.3,8.4,8.5,8.6",
+            "matrix": [
+                {
+                    "php-version": "8.3",
+                    "database": "mariadb:10.7",
+                    "server_version": "10.7.0-MariaDB",
+                    "dependencies": "lowest",
+                    "experimental": false
+                },
+                {
+                    "php-version": "8.4",
+                    "database": "mariadb:10.7",
+                    "server_version": "10.7.0-MariaDB",
+                    "dependencies": "highest",
+                    "experimental": false,
+                    "weekly": true
+                },
+                {
+                    "php-version": "8.5",
+                    "database": "mysql:8.4.4",
+                    "server_version": "8.4.4",
+                    "dependencies": "highest",
+                    "experimental": false,
+                    "weekly": true
+                },
+                {
+                    "php-version": "8.6",
+                    "database": "mysql:8.4.4",
+                    "server_version": "8.4.4",
+                    "dependencies": "highest",
+                    "experimental": false
+                },
+                {
+                    "php-version": "8.6",
+                    "database": "mariadb:10.7",
+                    "server_version": "10.7.0-MariaDB",
+                    "dependencies": "highest",
+                    "experimental": true,
+                    "opendxp_version": "1.x-dev as 1.99.9",
+                    "weekly": true
+                },
+                {
+                    "php-version": "8.6",
                     "database": "mysql:8.4.4",
                     "server_version": "8.4.4",
                     "dependencies": "highest",
