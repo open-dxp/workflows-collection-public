@@ -207,6 +207,7 @@ jobs:
                     opendxp_version: ${{ inputs.opendxp_version }}
                     opendxp_repository: ${{ inputs.opendxp_repository }}
                     composer_repository: ${{ inputs.composer_repository }}
+                    ignore_php_requirement: ${{ contains(github.event.pull_request.labels.*.name, 'php-platform-compat') }}
 
             -   name: Cache the browser
                 if: inputs.enable_browser

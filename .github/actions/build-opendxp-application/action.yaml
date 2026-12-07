@@ -21,6 +21,10 @@ inputs:
         description: A composer repository to offer besides packagist, as a url.
         required: false
         default: ''
+    ignore_php_requirement:
+        description: Install packages whose php requirement does not allow the php version of the run yet.
+        required: false
+        default: 'false'
     database_host:
         description: The host the database service answers on.
         required: false
@@ -49,6 +53,10 @@ runs:
             shell: bash
             run: |
                 set -eu
+
+                if [ '${{ inputs.ignore_php_requirement }}' = true ]; then
+                    export COMPOSER_IGNORE_PLATFORM_REQ=php
+                fi
 
                 package=$(cd "${{ inputs.package }}" && pwd)
 
