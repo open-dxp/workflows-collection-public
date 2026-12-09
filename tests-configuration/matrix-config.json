@@ -5,15 +5,15 @@
             "matrix": [
                 {
                     "php-version": "8.3",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "lowest",
                     "experimental": false
                 },
                 {
                     "php-version": "8.4",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": false
                 }
@@ -24,8 +24,8 @@
             "matrix": [
                 {
                     "php-version": "8.3",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "lowest",
                     "experimental": false
                 },
@@ -39,15 +39,15 @@
                 },
                 {
                     "php-version": "8.4",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": false
                 },
                 {
                     "php-version": "8.4",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": true,
                     "opendxp_version": "1.x-dev as 1.99.9",
@@ -68,15 +68,15 @@
             "matrix": [
                 {
                     "php-version": "8.4",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "lowest",
                     "experimental": false
                 },
                 {
                     "php-version": "8.4",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": true,
                     "opendxp_version": "1.x-dev as 1.99.9",
@@ -97,15 +97,15 @@
             "matrix": [
                 {
                     "php-version": "8.3",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "lowest",
                     "experimental": false
                 },
                 {
                     "php-version": "8.4",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": false,
                     "weekly": true
@@ -127,8 +127,8 @@
                 },
                 {
                     "php-version": "8.5",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": true,
                     "opendxp_version": "1.x-dev as 1.99.9",
@@ -149,15 +149,15 @@
             "matrix": [
                 {
                     "php-version": "8.3",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "lowest",
                     "experimental": false
                 },
                 {
                     "php-version": "8.4",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": false,
                     "weekly": true
@@ -179,8 +179,8 @@
                 },
                 {
                     "php-version": "8.6",
-                    "database": "mariadb:10.7",
-                    "server_version": "10.7.0-MariaDB",
+                    "database": "mariadb:10.11",
+                    "server_version": "10.11.0-MariaDB",
                     "dependencies": "highest",
                     "experimental": true,
                     "opendxp_version": "1.x-dev as 1.99.9",

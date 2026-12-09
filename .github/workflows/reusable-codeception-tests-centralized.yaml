@@ -20,7 +20,7 @@ on:
             database:
                 required: false
                 type: string
-                default: 'mariadb:10.7'
+                default: 'mariadb:10.11'
             server_version:
                 required: true
                 type: string
