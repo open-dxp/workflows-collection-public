@@ -19,7 +19,7 @@ Everything here is called with `uses:`. Nothing runs on this repository itself.
 | `reusable-secret-scan.yaml`              | searches the commits for secrets, with gitleaks                                 |
 | `reusable-sbom.yaml`                     | attaches a CycloneDX SBOM to a release                                          |
 | `reusable-cla-check.yaml`                | checks that a contributor has signed the CLA                                    |
-| `stale.yml`                              | marks issues nobody has answered for 20 days                                    |
+| `stale.yml`                              | labels issues without milestone or `backlog` with `pr welcome` after 20 days    |
 
 | Action                      |                                                      |
 |-----------------------------|------------------------------------------------------|
