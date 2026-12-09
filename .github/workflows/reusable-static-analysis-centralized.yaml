@@ -19,7 +19,7 @@ on:
             database:
                 required: false
                 type: string
-                default: 'mariadb:10.7'
+                default: 'mariadb:10.11'
             enable_database:
                 required: false
                 type: boolean
@@ -85,7 +85,7 @@ jobs:
             group: static-analysis-${{ github.workflow }}-${{ github.ref }}-${{ inputs.php_version }}-${{ inputs.dependencies }}-${{ inputs.opendxp_version }}
             cancel-in-progress: true
         env:
-            OPENDXP_TEST_DB_DSN: "mysql://root@127.0.0.1:33006/opendxp_test?serverVersion=mariadb-10.7.0"
+            OPENDXP_TEST_DB_DSN: "mysql://root@127.0.0.1:33006/opendxp_test?serverVersion=mariadb-10.11.0"
             OPENDXP_PROJECT_ROOT: ${{ github.workspace }}
             APP_ENV: ${{ inputs.app_env }}
             OPENDXP_TEST: ${{ inputs.opendxp_test }}
