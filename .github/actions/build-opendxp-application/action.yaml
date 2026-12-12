@@ -17,6 +17,14 @@ inputs:
         description: A fork of open-dxp/opendxp to install the core from, as a git url.
         required: false
         default: ''
+    admin_bundle_version:
+        description: A version of open-dxp/admin-bundle to force, instead of the one the core asks for.
+        required: false
+        default: ''
+    admin_bundle_repository:
+        description: A fork of open-dxp/admin-bundle to install the admin bundle from, as a git url.
+        required: false
+        default: ''
     composer_repository:
         description: A composer repository to offer besides packagist, as a url.
         required: false
@@ -92,6 +100,15 @@ runs:
 
                 if [ -n '${{ inputs.opendxp_repository }}' ]; then
                     composer config repositories.opendxp vcs '${{ inputs.opendxp_repository }}'
+                fi
+
+                if [ -n '${{ inputs.admin_bundle_repository }}' ]; then
+                    composer config repositories.admin-bundle vcs '${{ inputs.admin_bundle_repository }}'
+                fi
+
+                if [ -n '${{ inputs.admin_bundle_version }}' ]; then
+                    composer require --no-update --no-interaction \
+                        "open-dxp/admin-bundle:${{ inputs.admin_bundle_version }}"
                 fi
 
                 composer require --no-interaction --no-progress --no-plugins --no-scripts "open-dxp/test-foundation:$foundation"

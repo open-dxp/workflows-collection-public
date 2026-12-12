@@ -25,6 +25,14 @@ on:
                 description: A fork of open-dxp/opendxp to install the core from, as a git url.
                 required: false
                 type: string
+            admin_bundle_version:
+                description: A version of open-dxp/admin-bundle to force.
+                required: false
+                type: string
+            admin_bundle_repository:
+                description: A fork of open-dxp/admin-bundle to install the admin bundle from, as a git url.
+                required: false
+                type: string
             composer_repository:
                 description: A composer repository to offer besides packagist, as a url.
                 required: false
@@ -131,6 +139,8 @@ jobs:
                     application: ${{ runner.temp }}/application
                     opendxp_version: ${{ inputs.opendxp_version }}
                     opendxp_repository: ${{ inputs.opendxp_repository }}
+                    admin_bundle_version: ${{ inputs.admin_bundle_version }}
+                    admin_bundle_repository: ${{ inputs.admin_bundle_repository }}
                     composer_repository: ${{ inputs.composer_repository }}
                     ignore_php_requirement: ${{ contains(github.event.pull_request.labels.*.name, 'php-platform-compat') }}
 
