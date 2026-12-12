@@ -38,6 +38,16 @@ on:
                 required: false
                 type: string
                 default: ''
+            admin_bundle_version:
+                description: A version of open-dxp/admin-bundle to force in every run.
+                required: false
+                type: string
+                default: ''
+            admin_bundle_repository:
+                description: A fork of open-dxp/admin-bundle to install the admin bundle from, as a git url.
+                required: false
+                type: string
+                default: ''
             taint_sources:
                 description: The directories of the taint analysis, separated by spaces.
                 required: false
@@ -135,6 +145,8 @@ jobs:
             experimental: ${{ matrix.matrix.experimental }}
             opendxp_repository: ${{ inputs.opendxp_repository }}
             opendxp_version: ${{ inputs.opendxp_version || matrix.matrix.opendxp_version }}
+            admin_bundle_version: ${{ inputs.admin_bundle_version }}
+            admin_bundle_repository: ${{ inputs.admin_bundle_repository }}
         secrets: inherit
 
     setup-static-analysis-matrix:
@@ -164,6 +176,8 @@ jobs:
             experimental: ${{ matrix.matrix.experimental }}
             opendxp_repository: ${{ inputs.opendxp_repository }}
             opendxp_version: ${{ inputs.opendxp_version || matrix.matrix.opendxp_version }}
+            admin_bundle_version: ${{ inputs.admin_bundle_version }}
+            admin_bundle_repository: ${{ inputs.admin_bundle_repository }}
         secrets: inherit
 
     composer-vulnerabilities:

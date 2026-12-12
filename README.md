@@ -106,6 +106,8 @@ Options of `reusable-ci.yaml`. Each one is handed to the workflow of the same na
 | `install_ffmpeg`                  | see `reusable-pest-tests.yaml`                     |
 | `opendxp_repository`              | see [The core from a fork](#the-core-from-a-fork)  |
 | `opendxp_version`                 | see [The core from a fork](#the-core-from-a-fork)  |
+| `admin_bundle_repository`         | see [The core from a fork](#the-core-from-a-fork)  |
+| `admin_bundle_version`            | see [The core from a fork](#the-core-from-a-fork)  |
 | `taint_sources`                   | `sources` of `reusable-taint-analysis.yaml`        |
 
 ## Running the tests
@@ -212,6 +214,8 @@ Every other run is marked `"weekly": true`. It runs on Sundays and in a run star
 | `experimental`                 | a failure does not fail the run                                                                           |
 | `opendxp_version`              | a version of `open-dxp/opendxp` to force                                                                  |
 | `opendxp_repository`           | a fork of `open-dxp/opendxp` to install the core from, as a git url                                       |
+| `admin_bundle_version`         | a version of `open-dxp/admin-bundle` to force                                                             |
+| `admin_bundle_repository`      | a fork of `open-dxp/admin-bundle` to install the admin bundle from, as a git url                          |
 | `composer_repository`          | a composer repository besides packagist, as a url                                                         |
 | `execute_post_checkout_action` | run `.github/actions/post-checkout-action` of your package                                                |
 
@@ -389,6 +393,15 @@ The tests and the analysis then install `open-dxp/opendxp` only from the fork.
 `opendxp_version` replaces the version of the matrix in every run. A run of the matrix that names a
 version of its own would repeat another run, so it is left out. The alias lets the packages that
 require `^1` accept the branch. A private fork needs a GitHub token in `COMPOSER_AUTH`.
+
+The core requires `open-dxp/admin-bundle`, and a fork of the core may need a fork of it.
+`admin_bundle_repository` and `admin_bundle_version` name that fork the same way:
+
+```yaml
+with:
+    admin_bundle_repository: 'https://github.com/my-org/admin-bundle'
+    admin_bundle_version: 'dev-my-branch as 1.99.9'
+```
 
 ## Packages the tests need but the package must not require
 
