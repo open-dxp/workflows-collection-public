@@ -174,14 +174,14 @@ jobs:
 
             -   name: Install Ghostscript and PDFInfo
                 if: inputs.install_ghostscript_and_pdfinfo
-                uses: awalsh128/cache-apt-pkgs-action@v1
+                uses: awalsh128/cache-apt-pkgs-action@v2
                 with:
                     packages: ghostscript poppler-utils
                     version: 1
 
             -   name: Install FFmpeg
                 if: inputs.install_ffmpeg
-                uses: awalsh128/cache-apt-pkgs-action@v1
+                uses: awalsh128/cache-apt-pkgs-action@v2
                 with:
                     packages: ffmpeg
                     version: 1
@@ -245,7 +245,7 @@ jobs:
 
             -   name: Install the browser packages
                 if: inputs.enable_browser && steps.browser-packages.outputs.packages != ''
-                uses: awalsh128/cache-apt-pkgs-action@v1
+                uses: awalsh128/cache-apt-pkgs-action@v2
                 with:
                     packages: ${{ steps.browser-packages.outputs.packages }}
                     version: 1
