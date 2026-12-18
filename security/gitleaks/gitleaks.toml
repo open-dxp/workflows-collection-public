@@ -19,3 +19,10 @@ paths = [
     '''^public/js/lib/minipaint/''',
     '''^public/build/imageEditor/''',
 ]
+
+[[allowlists]]
+description = "Signed links to images uploaded to GitHub. The key ID in them belongs to GitHub."
+regexTarget = "line"
+regexes = [
+    '''https://github-production-user-asset-[0-9a-f]+\.s3\.amazonaws\.com/\S*X-Amz-Credential=''',
+]
