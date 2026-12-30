@@ -163,7 +163,7 @@ jobs:
                 with:
                     coverage: none
                     extensions: imagick, intl
-                    ini-values: display_errors=On, display_startup_errors=On, error_reporting=32767, opcache.enable_cli=1
+                    ini-values: display_errors=On, display_startup_errors=On, error_reporting=32767, opcache.enable_cli=1, opcache.jit=disable
                     php-version: ${{ inputs.php_version }}
 
             -   name: Update the package lists
